@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afro Production Glam | NYC Braids & Locs</title>
+    <meta name="description" content="Brooklyn's Premier Braiding & Styling Suite. Specializing in knotless braids, boho styles, and luxury hair care. Book your appointment today.">
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body { font-family: 'Times New Roman', serif; }
+        .font-sans { font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="bg-neutral-950 text-neutral-100">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { Scissors, MapPin, Instagram, Menu, X, AlertCircle, Phone, MessageSquare, CreditCard, CheckCircle2, Smartphone } = lucide;
+
+        // --- BUSINESS CONFIG ---
+        const PHONE_NUMBER = "6469546519"; 
+        const PHONE_DISPLAY = "(646) 954-6519";
+        const DEPOSIT_AMOUNT = "$30";
+        
+        const BUSINESS_INFO = {
+            name: "Afro Production Glam",
+            address: "2065 Fulton St, Brooklyn, NY",
+            instagram: "@AfroProductionGlam",
+        };
+
+        const SERVICES = [
+            {
+                category: "Knotless Braids",
+                note: "Prices listed by length. Deduct $20 for larger sizes.",
+                items: [
+                { name: "Shoulder Length", price: "$200", desc: "Clean, tension-free knotless box braids." },
+                { name: "Mid-Back Length", price: "$220", desc: "Standard length for versatility." },
+                { name: "Waist Length", price: "$300", desc: "Flowing braids reaching waistline." },
+                { name: "Butt Length", price: "$350", desc: "Maximum length for maximum glam." }
+                ]
+            },
+            {
+                category: "Boho Braids",
+                note: "Bohemian style with curly ends/pieces. Deduct $20 for larger sizes.",
+                items: [
+                { name: "Shoulder Length", price: "$220", desc: "Boho style bob/shoulder length." },
+                { name: "Mid-Back Length", price: "$250", desc: "Curly strands integrated throughout." },
+                { name: "Waist Length", price: "$350", desc: "Full bohemian goddess look." },
+                { name: "Butt Length", price: "$380", desc: "Extra long luxury boho style." }
+                ]
+            },
+            {
+                category: "Stitch Braids",
+                items: [
+                { name: "2 Stitch Braids", price: "$50", desc: "Classic sleek feed-in style." },
+                { name: "4-5 Stitch Braids", price: "$60", desc: "Popular feed-in count." },
+                { name: "6-8 Stitch Braids", price: "$90", desc: "Fuller look with precise parts." },
+                { name: "10-12 Stitch Braids", price: "$110", desc: "Intricate lemonade/straight back." },
+                { name: "Freestyle Stitch", price: "$180 - $200", desc: "Creative designs (10-20 braids)." }
+                ]
+            },
+            {
+                category: "Men's Services",
+                items: [
+                { name: "Cornrows", price: "$50+", desc: "Straight backs or simple designs." },
+                { name: "Box Braids", price: "$60 - $80", desc: "Full or half head individual braids." },
+                { name: "Twists", price: "$60 - $80", desc: "Full or half head two-strand twists." },
+                { name: "Loc Retwist", price: "$60 - $90", desc: "Full or half head maintenance." }
+                ]
+            },
+            {
+                category: "Kids Braids",
+                note: "Special pricing for the little ones.",
+                items: [
+                { name: "Shoulder Length", price: "$80", desc: "Neat and protective." },
+                { name: "Mid-Back Length", price: "$100", desc: "Longer lasting style." },
+                { name: "Waist Length", price: "$120", desc: "For older kids wanting length." }
+                ]
+            },
+            {
+                category: "Quick Styles & Weaves",
+                items: [
+                { name: "Take Down", price: "$40", desc: "Safe removal of previous style." },
+                { name: "Sleek Ponytail", price: "$60+", desc: "Extended pony with natural hair/weave." },
+                { name: "Sew-In", price: "$159+", desc: "Traditional sew-in with leave-out or closure." }
+                ]
+            },
+            {
+                category: "Premium & Specialty",
+                items: [
+                { name: "Updos", price: "$180+", desc: "Formal or creative pinned styling." },
+                { name: "Braided Styles", price: "$250+", desc: "Complex braided architecture." },
+                { name: "Loc Installation", price: "$600+", desc: "Start your loc journey professionally." },
+                { name: "K-Tip Extensions", price: "$800+", desc: "Keratin tips for natural volume." }
+                ]
+            }
+        ];
+
+        const POLICIES = [
+            { title: "Late Policy", text: "15-minute grace period. After 15 mins, a late fee applies. After 20 mins, appointment may be cancelled." },
+            { title: "Hair Prep", text: "Please arrive with hair washed and blown out unless booking a wash service." },
+            { title: "Guests", text: "No extra guests or children allowed unless they are being serviced." }
+        ];
+
+        const App = () => {
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                lucide.createIcons();
+            }, []);
+
+            const scrollToSection = (id) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    setMobileMenuOpen(false);
+                }
+            };
+
+            const handleBook = () => {
+                const message = "Hi, I would like to inquire about booking an appointment. I understand the $30 Zelle deposit policy.";
+                window.location.href = `sms:${PHONE_NUMBER}?&body=${encodeURIComponent(message)}`;
+            };
+
+            return (
+                <div className="font-sans antialiased text-neutral-900 bg-neutral-50 selection:bg-amber-200 selection:text-amber-900 font-sans">
+                    {/* NAV */}
+                    <nav className="fixed top-0 w-full z-50 bg-neutral-950/95 backdrop-blur-sm border-b border-neutral-800 text-neutral-100">
+                        <div className="max-w-6xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+                            <div className="flex flex-col">
+                                <span className="text-xl md:text-2xl font-serif tracking-widest text-amber-500 font-bold uppercase" style={{fontFamily: 'Times New Roman'}}>
+                                    Afro Production
+                                </span>
+                                <span className="text-xs tracking-[0.3em] text-neutral-400 uppercase">Glam NYC</span>
+                            </div>
+                            
+                            <div className="hidden md:flex space-x-8 text-sm font-medium tracking-wide items-center">
+                                {['About', 'Services', 'Gallery', 'Booking'].map((item) => (
+                                    <button key={item} onClick={() => scrollToSection(item.toLowerCase())} className="hover:text-amber-500 transition-colors uppercase">
+                                        {item}
+                                    </button>
+                                ))}
+                                <button onClick={handleBook} className="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-sm transition-colors uppercase tracking-wider text-xs font-bold flex items-center gap-2">
+                                    <i data-lucide="message-square" className="w-4 h-4"></i> Text to Book
+                                </button>
+                            </div>
+                            
+                            <button className="md:hidden text-amber-500" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                                <i data-lucide={mobileMenuOpen ? "x" : "menu"} className="w-7 h-7"></i>
+                            </button>
+                        </div>
+                        
+                        {mobileMenuOpen && (
+                            <div className="md:hidden bg-neutral-900 border-b border-neutral-800 absolute w-full px-4 py-6 flex flex-col space-y-4 shadow-xl">
+                                {['About', 'Services', 'Gallery', 'Booking'].map((item) => (
+                                    <button key={item} onClick={() => scrollToSection(item.toLowerCase())} className="text-left text-lg font-medium py-2 border-b border-neutral-800 text-neutral-300">
+                                        {item}
+                                    </button>
+                                ))}
+                                <button onClick={handleBook} className="bg-amber-600 text-white py-3 rounded-sm font-bold mt-4 uppercase tracking-widest flex items-center justify-center gap-2">
+                                    <i data-lucide="message-square" className="w-4 h-4"></i> Text to Book
+                                </button>
+                            </div>
+                        )}
+                    </nav>
+
+                    {/* HERO */}
+                    <section id="about" className="relative h-screen min-h-[600px] flex items-center justify-center bg-neutral-900 overflow-hidden">
+                        <div className="absolute inset-0 z-0 bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-800"></div>
+                        <div className="relative z-20 text-center px-4 max-w-4xl">
+                            <div className="inline-block border border-amber-500/30 bg-amber-500/10 px-4 py-1 rounded-full mb-6 backdrop-blur-md">
+                                <span className="text-amber-400 font-medium tracking-widest uppercase text-xs">Brooklyn's Finest Braids & Locs</span>
+                            </div>
+                            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-6 leading-none tracking-tight" style={{fontFamily: 'Times New Roman'}}>
+                                Afro Production <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-600">Glam</span>
+                            </h1>
+                            <p className="text-neutral-300 text-lg md:text-xl mb-10 max-w-xl mx-auto font-light leading-relaxed">
+                                Elevating your crown with precision knotless braids, boho styles, and luxury hair care.
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button onClick={handleBook} className="bg-amber-600 hover:bg-amber-700 text-white px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all transform hover:scale-105 shadow-lg shadow-amber-900/20 flex items-center justify-center gap-3">
+                                    <i data-lucide="message-square" className="w-5 h-5"></i> Text to Book
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* SERVICES */}
+                    <section id="services" className="py-24 bg-neutral-50">
+                        <div className="max-w-5xl mx-auto px-4">
+                            <div className="text-center mb-16">
+                                <h3 className="text-amber-600 font-bold tracking-[0.2em] uppercase text-xs mb-3">Invest In Your Crown</h3>
+                                <h2 className="text-3xl md:text-5xl font-serif text-neutral-900" style={{fontFamily: 'Times New Roman'}}>The Menu</h2>
+                                <div className="w-12 h-1 bg-amber-600 mx-auto mt-6"></div>
+                            </div>
+                            <div className="grid md:grid-cols-2 gap-8">
+                                {SERVICES.map((cat, idx) => (
+                                    <div key={idx} className={`bg-white p-8 rounded-xl shadow-sm border border-neutral-100 ${idx === 0 || idx === 1 ? 'md:col-span-2 border-l-4 border-l-amber-500' : ''}`}>
+                                        <div className="flex justify-between items-baseline mb-6 border-b border-neutral-100 pb-4">
+                                            <h3 className="text-2xl font-serif text-neutral-800" style={{fontFamily: 'Times New Roman'}}>{cat.category}</h3>
+                                            {cat.note && <span className="text-xs text-amber-600 font-medium bg-amber-50 px-2 py-1 rounded hidden sm:inline-block">{cat.note}</span>}
+                                        </div>
+                                        {cat.note && <div className="sm:hidden text-xs text-amber-600 font-medium bg-amber-50 px-2 py-1 rounded mb-4 inline-block">{cat.note}</div>}
+                                        <div className="space-y-6">
+                                            {cat.items.map((item, i) => (
+                                                <div key={i} className="flex justify-between items-end group">
+                                                    <div className="flex-1 pr-8">
+                                                        <h4 className="font-bold text-neutral-900 text-base group-hover:text-amber-700 transition-colors uppercase tracking-wide">{item.name}</h4>
+                                                        <p className="text-neutral-500 text-xs mt-1">{item.desc}</p>
+                                                    </div>
+                                                    <div className="text-right whitespace-nowrap">
+                                                        <span className="block font-bold text-neutral-900 text-lg">{item.price}</span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* GALLERY */}
+                    <section id="gallery" className="py-24 bg-white">
+                        <div className="max-w-7xl mx-auto px-4">
+                            <div className="text-center mb-16">
+                                <h3 className="text-amber-600 font-bold tracking-[0.2em] uppercase text-xs mb-3">Client Cam</h3>
+                                <h2 className="text-3xl md:text-5xl font-serif text-neutral-900" style={{fontFamily: 'Times New Roman'}}>The Portfolio</h2>
+                                <div className="w-12 h-1 bg-amber-600 mx-auto mt-6"></div>
+                            </div>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+                                {['photo-1626046700010-0937c5697241', 'photo-1605497787865-e6d4705b6e68', 'photo-1519699047748-40baea614fee', 'photo-1595152772835-219674b2a8a6'].map((id, i) => (
+                                    <div key={i} className="group relative overflow-hidden aspect-square bg-neutral-100">
+                                        <img src={`https://images.unsplash.com/${id}?auto=format&fit=crop&q=80`} alt="Hairstyle" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                            <span className="text-white font-serif italic text-lg flex items-center gap-2">
+                                                <i data-lucide="instagram" className="w-5 h-5"></i> View
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="text-center mt-12">
+                                <a href="#" className="inline-block border border-neutral-900 px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-neutral-900 hover:text-white transition-all">
+                                    Follow @AfroProductionGlam
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* BOOKING */}
+                    <section id="booking" className="py-24 bg-neutral-900 text-neutral-100 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl"></div>
+                        <div className="absolute bottom-0 left-0 w-96 h-96 bg-amber-900/10 rounded-full blur-3xl"></div>
+                        <div className="max-w-5xl mx-auto px-4 relative z-10">
+                            <div className="text-center mb-16">
+                                <h3 className="text-amber-600 font-bold tracking-[0.2em] uppercase text-xs mb-3">Secure Your Slot</h3>
+                                <h2 className="text-3xl md:text-5xl font-serif text-white" style={{fontFamily: 'Times New Roman'}}>How To Book</h2>
+                                <div className="w-12 h-1 bg-amber-600 mx-auto mt-6"></div>
+                            </div>
+
+                            <div className="bg-amber-600/10 border border-amber-500/50 rounded-lg p-6 mb-12 flex items-start gap-4">
+                                <i data-lucide="alert-circle" className="text-amber-500 shrink-0 mt-1 w-6 h-6"></i>
+                                <div>
+                                    <h4 className="font-bold text-amber-500 mb-2 uppercase tracking-wider text-sm">Deposit Required</h4>
+                                    <p className="text-neutral-300">A <strong>{DEPOSIT_AMOUNT} non-refundable deposit</strong> via Zelle is required to secure all appointments. This amount will be deducted from your final service cost.</p>
+                                </div>
+                            </div>
+
+                            <div className="grid md:grid-cols-3 gap-8 mb-16">
+                                <div className="bg-neutral-800/50 p-8 rounded-2xl border border-neutral-700 relative group">
+                                    <div className="absolute -top-4 left-8 bg-neutral-900 border border-neutral-700 p-2 rounded-lg text-amber-500 font-bold font-serif text-xl shadow-xl">01</div>
+                                    <i data-lucide="smartphone" className="text-neutral-400 mb-6 w-8 h-8 group-hover:text-amber-500 transition-colors"></i>
+                                    <h4 className="text-xl font-bold mb-3">Text to Inquire</h4>
+                                    <p className="text-neutral-400 text-sm">Send a text with your desired style, date, and time. I will confirm availability.</p>
+                                </div>
+                                <div className="bg-neutral-800/50 p-8 rounded-2xl border border-neutral-700 relative group">
+                                    <div className="absolute -top-4 left-8 bg-neutral-900 border border-neutral-700 p-2 rounded-lg text-amber-500 font-bold font-serif text-xl shadow-xl">02</div>
+                                    <i data-lucide="credit-card" className="text-neutral-400 mb-6 w-8 h-8 group-hover:text-amber-500 transition-colors"></i>
+                                    <h4 className="text-xl font-bold mb-3">Pay via Zelle</h4>
+                                    <p className="text-neutral-400 text-sm mb-4">Once confirmed, I will send you my Zelle details. Send {DEPOSIT_AMOUNT} to lock in the slot.</p>
+                                    <div className="flex gap-2 flex-wrap">
+                                        <span className="bg-neutral-700 px-2 py-1 rounded text-xs text-neutral-300">Zelle Only</span>
+                                    </div>
+                                </div>
+                                <div className="bg-neutral-800/50 p-8 rounded-2xl border border-neutral-700 relative group">
+                                    <div className="absolute -top-4 left-8 bg-neutral-900 border border-neutral-700 p-2 rounded-lg text-amber-500 font-bold font-serif text-xl shadow-xl">03</div>
+                                    <i data-lucide="check-circle-2" className="text-neutral-400 mb-6 w-8 h-8 group-hover:text-amber-500 transition-colors"></i>
+                                    <h4 className="text-xl font-bold mb-3">Confirmation</h4>
+                                    <p className="text-neutral-400 text-sm">After payment, you will receive a final text confirming your appointment details.</p>
+                                </div>
+                            </div>
+                            
+                            <div className="mt-16 text-center">
+                                <button onClick={handleBook} className="bg-white text-amber-900 hover:bg-neutral-100 px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-colors flex items-center gap-3 mx-auto">
+                                    <i data-lucide="message-square" className="w-5 h-5"></i> Text to Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* FOOTER */}
+                    <footer className="bg-neutral-950 text-neutral-500 py-16 border-t border-neutral-900">
+                        <div className="max-w-6xl mx-auto px-4 text-center">
+                            <h4 className="text-white font-serif text-2xl mb-6" style={{fontFamily: 'Times New Roman'}}>{BUSINESS_INFO.name}</h4>
+                            <div className="flex flex-col md:flex-row justify-center gap-8 mb-8 text-neutral-400 items-center">
+                                <div className="flex items-center gap-2"><i data-lucide="map-pin" className="text-amber-600 w-4 h-4"></i> <span>{BUSINESS_INFO.address}</span></div>
+                                <div className="flex items-center gap-2"><i data-lucide="instagram" className="text-amber-600 w-4 h-4"></i> <span>{BUSINESS_INFO.instagram}</span></div>
+                                <div className="flex items-center gap-2"><i data-lucide="phone" className="text-amber-600 w-4 h-4"></i> <a href={`tel:${PHONE_NUMBER}`} className="hover:text-white transition-colors">{PHONE_DISPLAY}</a></div>
+                            </div>
+                            <div className="text-xs tracking-widest uppercase opacity-60">
+                                <p>&copy; {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
